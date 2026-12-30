@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Closed-loop smoke test: upstream controller launch file + fake gravity-compensated Panda. -->
+<launch>
+  <arg name="controller" default="unbiased_aic"/>  <!-- aic | unbiased_aic (upstream launch/*.launch) -->
+  <arg name="duration" default="30.0"/>
+  <arg name="tol" default="0.005"/>
+  <node pkg="unbiased_aic" type="fake_panda.py" name="fake_panda" output="screen" required="true">
+    <param name="label" value="$(arg controller)"/>
+    <param name="duration" value="$(arg duration)"/>
+    <param name="tol" value="$(arg tol)"/>
+  </node>
+  <include file="$(find unbiased_aic)/launch/$(arg controller).launch"/>
+</launch>
